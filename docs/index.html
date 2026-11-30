@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FogOff: dim and blur inactive windows on macOS, free and open source</title>
+<meta name="description" content="FogOff keeps the window you work in clear and dims, blurs or grays out everything behind it. A tiny, free, open-source menu bar app for macOS.">
+<meta name="author" content="Kacper Górec">
+<link rel="canonical" href="https://kacpergorec.github.io/fogoff/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FogOff: only the window you work in stays clear">
+<meta property="og:description" content="Free, open-source focus dimmer for macOS. Dim, blur and grayscale, per monitor.">
+<meta property="og:image" content="https://kacpergorec.github.io/fogoff/icon.png">
+<meta property="og:url" content="https://kacpergorec.github.io/fogoff/">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="26" height="26">FogOff</a>
+    <nav class="menu" aria-label="Main">
+      <a class="hide-s" href="#demo">Demo</a>
+      <a class="hide-s" href="#features">Features</a>
+      <a class="hide-s" href="#faq">FAQ</a>
+      <a href="https://github.com/kacpergorec/fogoff">GitHub</a>
+      <button class="theme-toggle" type="button" aria-label="Switch colour theme">◐</button>
+      <a class="gh" href="https://github.com/kacpergorec/fogoff/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <img class="app" src="icon.png" alt="FogOff app icon" width="104" height="104">
+    <h1>Only the window you work in stays clear.</h1>
+    <p class="lead">FogOff is a free menu bar app for macOS. It dims, blurs or grays out everything behind your front window, on every monitor.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/kacpergorec/fogoff/releases/latest">Download for Mac</a>
+      <a class="more" href="#start">Other ways to install</a>
+    </div>
+    <p class="meta">Free and open source · macOS 13 or later · Apple Silicon and Intel</p>
+  </div>
+</section>
+
+<section class="band alt" id="demo">
+  <div class="wrap">
+    <p class="eyebrow">Try it</p>
+    <h2>Click a window.</h2>
+    <p class="sub">It clears at once. The one you left fades away. This is an illustration in your browser, not a screenshot.</p>
+    <div class="desk">
+      <div class="mbar"><span>FogOff</span><span>9:41</span></div>
+      <button type="button" class="win w1" aria-label="Notes window"><span class="bar"><i></i><i></i><i></i><b>Notes</b></span><span class="body"><em></em><em></em><em></em><em></em></span></button>
+      <button type="button" class="win w2" aria-label="Browser window"><span class="bar"><i></i><i></i><i></i><b>Browser</b></span><span class="body art"></span></button>
+      <button type="button" class="win w3 on" aria-label="Editor window"><span class="bar"><i></i><i></i><i></i><b>Editor</b></span><span class="body code"><em></em><em></em><em></em><em></em><em></em></span></button>
+    </div>
+    <div class="controls">
+      <label>Dim <input type="range" id="dim" min="0" max="60" value="30"></label>
+      <label>Blur <input type="range" id="blur" min="0" max="12" value="3"></label>
+      <label>Grayscale <input type="range" id="gray" min="0" max="100" value="0"></label>
+      <label>Animation <select id="fade"><option value="0">Off</option><option value="50">0.05 s</option><option value="100">0.1 s</option><option value="300" selected>0.3 s</option><option value="1000">1 s</option></select></label>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <p class="eyebrow">Why FogOff</p>
+    <h2>Small, quiet, yours.</h2>
+    <div class="grid">
+      <div><h3>Dim, blur, grayscale</h3><p>Mix them as you like. Each has its own strength.</p></div>
+      <div><h3>One focus or many</h3><p>One clear window for the whole Mac, or one per monitor. Switch any monitor off.</p></div>
+      <div><h3>Smooth, never slow</h3><p>The window you switch to is clear at once. Only the one you leave fades.</p></div>
+      <div><h3>Light</h3><p>No screen capture and no polling. macOS does the drawing.</p></div>
+      <div><h3>Private</h3><p>No network, no telemetry, no account, no screen recording permission.</p></div>
+      <div><h3>Your language</h3><p>English, Polish, German, Spanish and French.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="start">
+  <div class="wrap">
+    <p class="eyebrow">Get started</p>
+    <h2>Download it or build it.</h2>
+    <div class="ways">
+      <div class="way">
+        <h3>Download the app</h3>
+        <ol>
+          <li>Download <a href="https://github.com/kacpergorec/fogoff/releases/latest/download/FogOff-apple-silicon.zip">Apple Silicon</a> (M1 and newer) or <a href="https://github.com/kacpergorec/fogoff/releases/latest/download/FogOff-intel.zip">Intel</a>.</li>
+          <li>Unzip and drag <b>FogOff.app</b> to Applications.</li>
+          <li>Open it once, then in <b>System Settings → Privacy &amp; Security</b> click <b>Open Anyway</b>. The app is not notarized.</li>
+          <li>Allow it under <b>Accessibility</b>, so it can notice window changes.</li>
+        </ol>
+      </div>
+      <div class="way">
+        <h3>Build from source</h3>
+        <p>Needs Xcode Command Line Tools and <a href="https://rustup.rs">Rust</a>.</p>
+<pre><code>git clone https://github.com/kacpergorec/fogoff.git
+cd fogoff
+./build.sh
+open dist/FogOff.app</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>Is FogOff free?</summary><p>Yes. It is free and open source under the Apache License 2.0.</p></details>
+      <details><summary>Why does it need Accessibility?</summary><p>To be told when you switch, move or close windows. It does not read their content.</p></details>
+      <details><summary>Will it survive macOS updates?</summary><p>Dimming uses public APIs. Blur and grayscale use private ones, so an update may break them.</p></details>
+      <details><summary>Which Macs are supported?</summary><p>macOS 13 or later. Tested on an Intel Mac running macOS 15. The Apple Silicon build is untested.</p></details>
+      <details><summary>Does it start at login?</summary><p>Not yet. You can add it in System Settings → General → Login Items.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>FogOff by Kacper Górec. Open source under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</span>
+    <span><a href="https://github.com/kacpergorec/fogoff/releases">Releases</a> · <a href="https://github.com/kacpergorec/fogoff">GitHub</a> · <a href="https://kacpergorec.github.io/sidecal/">SideCal, my sidebar calendar</a></span>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

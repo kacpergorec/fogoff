@@ -1,12 +1,20 @@
 #!/bin/sh
-# Buduje dist/FogOff.app z podpisem ad-hoc.
+# Builds dist/FogOff.app, signed ad hoc. Optional argument: a Rust target triple.
 set -eu
 cd "$(dirname "$0")"
-cargo build --release
+export MACOSX_DEPLOYMENT_TARGET=13.0
+TARGET="${1:-}"
+if [ -n "$TARGET" ]; then
+  cargo build --release --target "$TARGET"
+  BIN="target/$TARGET/release/fogoff"
+else
+  cargo build --release
+  BIN=target/release/fogoff
+fi
 APP=dist/FogOff.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp target/release/fogoff "$APP/Contents/MacOS/FogOff"
+cp "$BIN" "$APP/Contents/MacOS/FogOff"
 cp assets/AppIcon.icns assets/menubar.png "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -20,8 +28,9 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>CFBundleShortVersionString</key><string>0.1.0</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>LSUIElement</key><true/>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
 codesign --force --sign - "$APP"
-echo "Gotowe: $PWD/$APP"
+echo "Done: $PWD/$APP"

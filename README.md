@@ -5,6 +5,12 @@
 <p align="center"><b>Keep the front window clear on macOS.</b><br>Everything behind it is gently dimmed and, if you like, blurred. Keep one front window per monitor, or one for the whole Mac.</p>
 
 <p align="center">
+<a href="https://github.com/kacpergorec/fogoff/releases/latest"><b>Download</b></a> ·
+<a href="https://kacpergorec.github.io/fogoff/">Website</a>
+</p>
+
+<p align="center">
+<a href="https://github.com/kacpergorec/fogoff/releases/latest"><img src="https://img.shields.io/github/v/release/kacpergorec/fogoff?style=flat-square" alt="Latest release"></a>
 <a href="LICENSE"><img src="https://img.shields.io/github/license/kacpergorec/fogoff?style=flat-square" alt="License"></a>
 <img src="https://img.shields.io/badge/built%20with-Rust-dea584?style=flat-square&logo=rust&logoColor=white" alt="Built with Rust">
 <img src="https://img.shields.io/badge/telemetry-none-34c759?style=flat-square" alt="No telemetry">
@@ -28,10 +34,19 @@
 
 The menu speaks English, Polish, German, Spanish and French: it follows your Mac's language, or pick one in the menu.
 
-## Build and run
+## Install
 
-Needs macOS, the Xcode Command Line Tools (`xcode-select --install`) and [Rust](https://rustup.rs).
-Tested on macOS 15.7 (Intel) so far.
+1. Get **FogOff-apple-silicon.zip** (M1 and newer) or **FogOff-intel.zip** from [Releases](https://github.com/kacpergorec/fogoff/releases/latest).
+2. Unzip it and drag **FogOff.app** to **Applications**.
+3. Open it once. The app is not notarized, so macOS blocks it: go to **System Settings > Privacy & Security** and click **Open Anyway**.
+4. Allow FogOff in **Privacy & Security > Accessibility**. It is needed to notice window changes.
+
+If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/FogOff.app`.
+
+## Build from source
+
+Needs macOS 13+, the Xcode Command Line Tools (`xcode-select --install`) and [Rust](https://rustup.rs).
+Tested on macOS 15.7 (Intel). The Apple Silicon build is untested.
 
 ```bash
 git clone https://github.com/kacpergorec/fogoff.git
