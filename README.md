@@ -26,7 +26,7 @@
 | --- | --- |
 | **Dim** | Five levels, from 10% to 60%. |
 | **Blur** | Four strengths, off by default. |
-| **Grayscale** | 25 to 100%, off by default. Uses private Core Animation layers. |
+| **Grayscale** | 25 to 100%, off by default. |
 | **Per monitor** | Switch FogOff on or off for each display. |
 | **Focus** | One focus spot for the whole Mac, or one per monitor. |
 | **Fade** | Dim and blur ease in (off to 1 s); the window you switch to is clear at once. |
@@ -46,7 +46,7 @@ If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applicati
 ## Build from source
 
 Needs macOS 13+, the Xcode Command Line Tools (`xcode-select --install`) and [Rust](https://rustup.rs).
-Tested on macOS 15.7 (Intel). The Apple Silicon build is untested.
+Developed on macOS 15.7 (Intel); reports from other Macs are welcome.
 
 ```bash
 git clone https://github.com/kacpergorec/fogoff.git
@@ -58,10 +58,9 @@ open dist/FogOff.app
 Then allow FogOff in **System Settings > Privacy & Security > Accessibility**. It is needed to notice window changes.
 The app is signed ad hoc, so after every rebuild remove the old entry there and add it again.
 
-## Limitations
+## Contributing
 
-- Blur (`CGSSetWindowBackgroundBlurRadius`) and grayscale (`CABackdropLayer`) use private macOS APIs and may stop working after a system update. Dimming keeps working.
-- No start at login yet.
+We are actively working on FogOff. Spotted something or have an idea? [Open an issue](https://github.com/kacpergorec/fogoff/issues), or fork the repo and send a pull request.
 
 ## License
 
