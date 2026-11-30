@@ -1,6 +1,7 @@
 pub mod backdrop;
 pub mod config;
 pub mod focus;
+pub mod hotkey;
 pub mod i18n;
 pub mod logic;
 pub mod overlay;

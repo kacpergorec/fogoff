@@ -65,36 +65,40 @@ pub enum Key {
     BlurLight,
     BlurMedium,
     BlurStrong,
+    Shortcut,
+    Record,
+    Remove,
+    PressShortcut,
 }
 
-const COUNT: usize = 20;
+const COUNT: usize = 24;
 
 const EN: [&str; COUNT] = [
     "Enabled", "Dim", "Blur", "Grayscale", "Animation", "Focus", "One for the whole Mac", "One per monitor",
     "Monitors", "Language", "Automatic", "Quit FogOff", "Allow Accessibility…", "Blur unavailable on this macOS",
-    "Grayscale unavailable", "Off", "Subtle", "Light", "Medium", "Strong",
+    "Grayscale unavailable", "Off", "Subtle", "Light", "Medium", "Strong", "Shortcut", "Record…", "Remove", "Press a shortcut (Esc cancels)",
 ];
 const PL: [&str; COUNT] = [
     "Włączony", "Przyciemnienie", "Blur", "Skala szarości", "Animacja", "Skupienie", "Jedno na cały Mac",
     "Po jednym na monitor", "Monitory", "Język", "Automatycznie", "Zakończ FogOff", "Nadaj uprawnienie Dostępność…",
-    "Blur niedostępny w tym macOS", "Skala szarości niedostępna", "Bez", "Delikatny", "Lekki", "Średni", "Mocny",
+    "Blur niedostępny w tym macOS", "Skala szarości niedostępna", "Bez", "Delikatny", "Lekki", "Średni", "Mocny", "Skrót", "Nagraj…", "Usuń", "Naciśnij skrót (Esc anuluje)",
 ];
 const DE: [&str; COUNT] = [
     "Aktiv", "Abdunkeln", "Weichzeichnen", "Graustufen", "Animation", "Fokus", "Einer für den ganzen Mac",
     "Einer pro Monitor", "Monitore", "Sprache", "Automatisch", "FogOff beenden", "Bedienungshilfen erlauben…",
     "Weichzeichnen unter diesem macOS nicht verfügbar", "Graustufen nicht verfügbar", "Aus", "Dezent", "Leicht",
-    "Mittel", "Stark",
+    "Mittel", "Stark", "Kurzbefehl", "Aufnehmen…", "Entfernen", "Kurzbefehl drücken (Esc bricht ab)",
 ];
 const ES: [&str; COUNT] = [
     "Activado", "Atenuar", "Desenfoque", "Escala de grises", "Animación", "Enfoque", "Uno para todo el Mac",
     "Uno por monitor", "Monitores", "Idioma", "Automático", "Salir de FogOff", "Permitir Accesibilidad…",
     "Desenfoque no disponible en este macOS", "Escala de grises no disponible", "Sin", "Sutil", "Ligero", "Medio",
-    "Fuerte",
+    "Fuerte", "Atajo", "Grabar…", "Quitar", "Pulsa un atajo (Esc cancela)",
 ];
 const FR: [&str; COUNT] = [
     "Activé", "Assombrir", "Flou", "Niveaux de gris", "Animation", "Focus", "Un pour tout le Mac", "Un par écran",
     "Écrans", "Langue", "Automatique", "Quitter FogOff", "Autoriser l’accessibilité…", "Flou indisponible sous ce macOS",
-    "Niveaux de gris indisponibles", "Aucune", "Subtil", "Léger", "Moyen", "Fort",
+    "Niveaux de gris indisponibles", "Aucune", "Subtil", "Léger", "Moyen", "Fort", "Raccourci", "Enregistrer…", "Supprimer", "Tapez un raccourci (Échap annule)",
 ];
 
 pub fn tr(lang: Lang, key: Key) -> &'static str {
@@ -133,6 +137,7 @@ mod tests {
         }
         // Ostatni klucz wskazuje ostatnią pozycję tabel.
         assert_eq!(tr(Lang::Pl, Key::BlurStrong), "Mocny");
+        assert_eq!(tr(Lang::Pl, Key::PressShortcut), "Naciśnij skrót (Esc anuluje)");
         assert_eq!(tr(Lang::En, Key::Enabled), "Enabled");
     }
 

@@ -2,12 +2,13 @@
 
 use fogoff::config::{BLUR_LEVELS, DIM_LEVELS, FADE_LEVELS, GRAY_LEVELS};
 use fogoff::focus;
+use fogoff::hotkey;
 use fogoff::i18n::{fade_label, tr, Key, LANGS};
 use objc2::rc::Retained;
 use objc2::runtime::{ProtocolObject, Sel};
 use objc2::{sel, AnyThread, MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
-    NSControlStateValueOff, NSControlStateValueOn, NSImage, NSMenu, NSMenuDelegate, NSMenuItem, NSStatusBar,
+    NSControlStateValueOff, NSControlStateValueOn, NSEventModifierFlags, NSImage, NSMenu, NSMenuDelegate, NSMenuItem, NSStatusBar,
     NSStatusItem, NSVariableStatusItemLength,
 };
 use objc2_foundation::{NSBundle, NSSize, NSString};
@@ -82,6 +83,27 @@ fn levels(
     submenu(parent, mtm, title, &child, on);
 }
 
+fn key_equivalent(label: &str) -> String {
+    match label {
+        "Space" => " ".to_owned(),
+        "↩" => "\r".to_owned(),
+        "⇥" => "\t".to_owned(),
+        other => other.to_lowercase(),
+    }
+}
+
+fn modifier_flags(modifiers: u32) -> NSEventModifierFlags {
+    [
+        (hotkey::COMMAND, NSEventModifierFlags::Command),
+        (hotkey::SHIFT, NSEventModifierFlags::Shift),
+        (hotkey::OPTION, NSEventModifierFlags::Option),
+        (hotkey::CONTROL, NSEventModifierFlags::Control),
+    ]
+    .into_iter()
+    .filter(|(bit, _)| modifiers & bit != 0)
+    .fold(NSEventModifierFlags::empty(), |all, (_, flag)| all | flag)
+}
+
 pub fn fill(controller: &Controller, menu: &NSMenu, state: &State) {
     let mtm = controller.mtm();
     let (config, lang) = (&state.config, state.lang());
@@ -92,6 +114,11 @@ pub fn fill(controller: &Controller, menu: &NSMenu, state: &State) {
         menu.addItem(&NSMenuItem::separatorItem(mtm));
     }
     add(menu, controller, t(Key::Enabled), sel!(toggleEnabled:), config.enabled, 0);
+    // Skrót pokazany po prawej, jak w każdym menu macOS.
+    if let (Some(shortcut), Some(entry)) = (&config.shortcut, menu.itemAtIndex(menu.numberOfItems() - 1)) {
+        entry.setKeyEquivalent(&NSString::from_str(&key_equivalent(&shortcut.label)));
+        entry.setKeyEquivalentModifierMask(modifier_flags(shortcut.modifiers));
+    }
     menu.addItem(&NSMenuItem::separatorItem(mtm));
 
     let dim = DIM_LEVELS.into_iter().map(|v| (usize::from(v), format!("{v}%"), config.dim == v));
@@ -130,6 +157,13 @@ pub fn fill(controller: &Controller, menu: &NSMenu, state: &State) {
     }
 
     menu.addItem(&NSMenuItem::separatorItem(mtm));
+    let shortcut = NSMenu::new(mtm);
+    add(&shortcut, controller, t(Key::Record), sel!(recordShortcut:), false, 0);
+    if config.shortcut.is_some() {
+        add(&shortcut, controller, t(Key::Remove), sel!(removeShortcut:), false, 0);
+    }
+    submenu(menu, mtm, t(Key::Shortcut), &shortcut, config.shortcut.is_some());
+
     let languages = NSMenu::new(mtm);
     add(&languages, controller, t(Key::Automatic), sel!(setLang:), config.lang.is_none(), 0);
     languages.addItem(&NSMenuItem::separatorItem(mtm));

@@ -30,6 +30,12 @@ pub fn top_window(windows: &[(u32, Rect)], screen: Rect) -> Option<(u32, Rect)> 
     })
 }
 
+/// Czy klik trafił w pusty pulpit: poza paskiem menu i Dockiem, bez okna pod kursorem.
+pub fn empty_desktop(x: f64, y: f64, visible: Rect, windows: &[(u32, Rect)]) -> bool {
+    let inside = |r: Rect| x >= r.x && x < r.x + r.width && y >= r.y && y < r.y + r.height;
+    inside(visible) && !windows.iter().any(|(_, rect)| inside(*rect))
+}
+
 /// Część wspólna dwóch prostokątów.
 pub fn intersect(a: Rect, b: Rect) -> Option<Rect> {
     let (x, y) = (a.x.max(b.x), a.y.max(b.y));
@@ -122,6 +128,16 @@ mod tests {
         assert_eq!(look(&both, Some(WINDOW), SCREEN), Some(Look { dim: 0.0, radius: 6, gray: 0.5 }));
         assert_eq!(appearance(&both, "a", Some(WINDOW), SCREEN, Caps { blur: false, gray: true }).map(|l| l.radius), Some(0));
         assert_eq!(appearance(&both, "a", Some(WINDOW), SCREEN, Caps { blur: false, gray: false }), None);
+    }
+
+    #[test]
+    fn click_on_bare_desktop_only() {
+        let visible = Rect { y: 25.0, height: 1000.0, ..SCREEN };
+        let windows = [(1, WINDOW)];
+        assert!(empty_desktop(1500.0, 500.0, visible, &windows));
+        assert!(!empty_desktop(20.0, 40.0, visible, &windows), "okno pod kursorem");
+        assert!(!empty_desktop(500.0, 5.0, visible, &windows), "pasek menu");
+        assert!(!empty_desktop(500.0, 1060.0, visible, &windows), "Dock");
     }
 
     #[test]

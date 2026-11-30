@@ -3,8 +3,10 @@
 use std::cell::{OnceCell, RefCell};
 use std::ffi::c_void;
 
+use block2::RcBlock;
 use fogoff::backdrop::Backdrop;
-use fogoff::config::Config;
+use fogoff::config::{Config, Shortcut};
+use fogoff::hotkey::{self, HotKey};
 use fogoff::i18n::Lang;
 use fogoff::focus::{self, AppWatcher};
 use fogoff::logic::{self, Caps, Rect};
@@ -13,12 +15,13 @@ use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject, Sel};
 use objc2::{define_class, msg_send, sel, ClassType, DefinedClass, MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
-    NSApplication, NSApplicationActivationPolicy, NSMenu, NSMenuDelegate, NSMenuItem, NSScreen, NSStatusItem,
-    NSWorkspace,
+    NSApplication, NSApplicationActivationPolicy, NSEvent, NSEventMask, NSMenu, NSMenuDelegate, NSMenuItem,
+    NSScreen, NSStatusItem, NSWorkspace,
 };
 use objc2_foundation::{NSLocale, NSNotificationCenter, NSNumber, NSObject, NSObjectProtocol, NSString};
 
 use crate::menu;
+use crate::recorder::Recorder;
 use fogoff::transition::Transition;
 
 pub struct Display {
@@ -35,6 +38,10 @@ pub struct State {
     system_lang: Lang,
     watcher: Option<AppWatcher>,
     animating: bool,
+    /// Użytkownik kliknął w pulpit: nic nie przyciemniamy do kliknięcia w okno.
+    desktop: bool,
+    hotkey: Option<HotKey>,
+    recorder: Option<Recorder>,
 }
 
 impl State {
@@ -75,6 +82,44 @@ define_class!(
             self.react();
         }
 
+        #[unsafe(method(activated:))]
+        fn activated(&self, _notification: Option<&AnyObject>) {
+            if !finder_is_frontmost() {
+                if let Ok(mut state) = self.ivars().state.try_borrow_mut() {
+                    state.desktop = false;
+                }
+            }
+            self.react();
+        }
+
+        // Klik w pulpit aktywuje Findera; chwilę później to potwierdzamy.
+        #[unsafe(method(checkDesktop))]
+        fn check_desktop(&self) {
+            if finder_is_frontmost() {
+                self.set_desktop(true);
+            }
+        }
+
+        #[unsafe(method(recordShortcut:))]
+        fn record_shortcut(&self, _item: &NSMenuItem) {
+            self.record();
+        }
+
+        #[unsafe(method(removeShortcut:))]
+        fn remove_shortcut(&self, _item: &NSMenuItem) {
+            self.edit(|state| state.config.shortcut = None);
+            self.register_shortcut();
+        }
+
+        // Po nagraniu: zamknięcie okienka poza jego własnym zdarzeniem.
+        #[unsafe(method(closeRecorder))]
+        fn close_recorder(&self) {
+            let recorder = self.ivars().state.borrow_mut().recorder.take();
+            drop(recorder);
+            self.register_shortcut();
+            self.refresh();
+        }
+
         #[unsafe(method(screensChanged:))]
         fn screens_changed(&self, _notification: Option<&AnyObject>) {
             self.rebuild_displays();
@@ -105,7 +150,7 @@ define_class!(
 
         #[unsafe(method(toggleEnabled:))]
         fn toggle_enabled(&self, _item: &NSMenuItem) {
-            self.edit(|state| state.config.enabled = !state.config.enabled);
+            self.toggle();
         }
 
         #[unsafe(method(toggleDim:))]
@@ -194,9 +239,104 @@ unsafe extern "C" fn on_accessibility_event(_: *const c_void, _: *const c_void, 
     controller.react();
 }
 
+unsafe extern "C" fn on_hotkey(_: *mut c_void, _: *mut c_void, context: *mut c_void) -> i32 {
+    // SAFETY: kontekstem jest kontroler, który żyje tyle co aplikacja.
+    let controller = unsafe { &*context.cast::<Controller>() };
+    controller.toggle();
+    0
+}
+
+fn finder_is_frontmost() -> bool {
+    NSWorkspace::sharedWorkspace()
+        .frontmostApplication()
+        .and_then(|app| app.bundleIdentifier())
+        .is_some_and(|id| id.to_string() == "com.apple.finder")
+}
+
 impl Controller {
+    fn toggle(&self) {
+        self.edit(|state| {
+            state.config.enabled = !state.config.enabled;
+            state.desktop = false;
+        });
+    }
+
+    fn set_desktop(&self, desktop: bool) {
+        {
+            let Ok(mut state) = self.ivars().state.try_borrow_mut() else { return };
+            if state.desktop == desktop {
+                return;
+            }
+            state.desktop = desktop;
+        }
+        self.refresh();
+    }
+
+    /// Klik gdziekolwiek poza FogOff: pulpit odsłania, okno przywraca.
+    fn clicked(&self) {
+        let mtm = self.mtm();
+        let point = NSEvent::mouseLocation();
+        let screens = NSScreen::screens(mtm);
+        let primary_height = screens.firstObject().map_or(0.0, |s| s.frame().size.height);
+        let (x, y) = (point.x, primary_height - point.y);
+        let visible = screens.iter().find_map(|screen| {
+            let v = screen.visibleFrame();
+            let rect = logic::flip(Rect { x: v.origin.x, y: v.origin.y, width: v.size.width, height: v.size.height }, primary_height);
+            (x >= rect.x && x < rect.x + rect.width && y >= rect.y && y < rect.y + rect.height).then_some(rect)
+        });
+        // Poza widocznym obszarem (pasek menu, Dock) niczego nie zmieniamy.
+        let Some(visible) = visible else { return };
+        let windows = Self::windows();
+        if logic::empty_desktop(x, y, visible, &windows) {
+            let none: Option<&AnyObject> = None;
+            unsafe {
+                let _: () = msg_send![self, performSelector: sel!(checkDesktop), withObject: none, afterDelay: 0.15_f64];
+            }
+        } else {
+            self.set_desktop(false);
+        }
+    }
+
+    /// Zdarzenia myszy z innych aplikacji, bez odpytywania.
+    fn watch_clicks(&self) {
+        let context = (self as *const Self).cast::<Self>();
+        let block = RcBlock::new(move |_event: std::ptr::NonNull<NSEvent>| {
+            // SAFETY: kontroler żyje do końca procesu, zdarzenia przychodzą na głównym wątku.
+            unsafe { &*context }.clicked();
+        });
+        let monitor = NSEvent::addGlobalMonitorForEventsMatchingMask_handler(NSEventMask::LeftMouseDown, &block);
+        // Monitor działa do końca procesu.
+        std::mem::forget(monitor);
+    }
+
+    fn register_shortcut(&self) {
+        let mut state = self.ivars().state.borrow_mut();
+        state.hotkey = None;
+        state.hotkey = state.config.shortcut.as_ref().and_then(|s| HotKey::register(s.code, s.modifiers));
+    }
+
+    fn record(&self) {
+        let lang = self.ivars().state.borrow().lang();
+        // Na czas nagrywania stary skrót nie może działać.
+        self.ivars().state.borrow_mut().hotkey = None;
+        let context = (self as *const Self).cast::<Self>();
+        let recorder = Recorder::open(self.mtm(), lang, move |shortcut: Option<Shortcut>| {
+            // SAFETY: jak wyżej.
+            let controller = unsafe { &*context };
+            if let Some(shortcut) = shortcut {
+                controller.edit(|state| state.config.shortcut = Some(shortcut));
+            }
+            let none: Option<&AnyObject> = None;
+            unsafe {
+                let _: () = msg_send![controller, performSelector: sel!(closeRecorder), withObject: none, afterDelay: 0.0_f64];
+            }
+        });
+        self.ivars().state.borrow_mut().recorder = recorder;
+    }
+
     fn new(mtm: MainThreadMarker) -> Retained<Self> {
-        let state = State { config: Config::load(), displays: Vec::new(), blur: Blur::load(), system_lang: system_lang(), watcher: None, animating: false };
+        let state = State { config: Config::load(), displays: Vec::new(), blur: Blur::load(), system_lang: system_lang(), watcher: None,
+            animating: false, desktop: false, hotkey: None, recorder: None };
         let this = Self::alloc(mtm).set_ivars(Ivars { state: RefCell::new(state), status: OnceCell::new() });
         unsafe { msg_send![super(this), init] }
     }
@@ -273,7 +413,7 @@ impl Controller {
     fn refresh(&self) {
         // Zdarzenie w trakcie obsługi poprzedniego pomijamy.
         let Ok(mut state) = self.ivars().state.try_borrow_mut() else { return };
-        let windows = if state.config.enabled && focus::trusted() {
+        let windows = if state.config.enabled && !state.desktop && focus::trusted() {
             self.watch_frontmost(&mut state);
             Self::windows()
         } else {
@@ -319,13 +459,13 @@ impl Controller {
     fn observe(&self) {
         let workspace = NSWorkspace::sharedWorkspace().notificationCenter();
         for name in [
-            "NSWorkspaceDidActivateApplicationNotification",
             "NSWorkspaceActiveSpaceDidChangeNotification",
             "NSWorkspaceDidHideApplicationNotification",
             "NSWorkspaceDidTerminateApplicationNotification",
         ] {
             self.listen(&workspace, name, sel!(changed:));
         }
+        self.listen(&workspace, "NSWorkspaceDidActivateApplicationNotification", sel!(activated:));
         self.listen(
             &NSNotificationCenter::defaultCenter(),
             "NSApplicationDidChangeScreenParametersNotification",
@@ -354,6 +494,13 @@ pub fn run() {
     let _ = controller.ivars().status.set(status);
     controller.rebuild_displays();
     controller.observe();
+    controller.watch_clicks();
+    let context = Retained::as_ptr(&controller).cast_mut().cast::<c_void>();
+    // SAFETY: kontroler żyje do końca procesu.
+    if !unsafe { hotkey::install(on_hotkey, context) } {
+        eprintln!("fogoff: nie udało się włączyć obsługi skrótu");
+    }
+    controller.register_shortcut();
     if !focus::trusted() {
         focus::request_trust();
     }

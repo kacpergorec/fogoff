@@ -30,6 +30,8 @@
 | **Per monitor** | Switch FogOff on or off for each display. |
 | **Focus** | One focus spot for the whole Mac, or one per monitor. |
 | **Fade** | Dim and blur ease in (off to 1 s); the window you switch to is clear at once. |
+| **See the desktop** | Click the desktop and everything clears until you click a window. |
+| **Shortcut** | Turn FogOff on and off from anywhere: ⌃⌥⌘F, or record your own. |
 | **Click-through** | The overlay never takes your clicks or focus. |
 
 The menu speaks English, Polish, German, Spanish and French: it follows your Mac's language, or pick one in the menu.
