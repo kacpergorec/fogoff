@@ -21,7 +21,6 @@ window.SC_I18N = {
    "Free and open source · macOS 13 or later · Apple Silicon and Intel": "Darmowa i otwarta · macOS 13 lub nowszy · Apple Silicon i Intel",
    "Try it": "Wypróbuj",
    "Click a window.": "Kliknij okno.",
-   "It clears at once. The one you left fades away.": "Od razu robi się wyraźne. Poprzednie płynnie przygasa.",
    "Projects": "Projekty",
    "Photos": "Zdjęcia",
    "Invoices": "Faktury",
@@ -75,7 +74,8 @@ window.SC_I18N = {
    "Does it start at login?": "Czy startuje po zalogowaniu?",
    "Add it in System Settings under Login Items and it starts with your Mac.": "Dodaj go w Ustawieniach systemowych w „Rzeczy otwierane przy logowaniu”, a wystartuje z Makiem.",
    "FogOff by Kacper Górec. Open source under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License 2.0</a>.": "FogOff, autor: Kacper Górec. Open source na licencji <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache 2.0</a>.",
-   "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff: przyciemnia i rozmywa nieaktywne okna na macOS"
+   "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff: przyciemnia i rozmywa nieaktywne okna na macOS",
+   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Od razu robi się wyraźne. Poprzednie płynnie przygasa. Kliknij pulpit, żeby zobaczyć wszystko."
   }
  },
  "de": {
@@ -99,7 +99,6 @@ window.SC_I18N = {
    "Free and open source · macOS 13 or later · Apple Silicon and Intel": "Kostenlos und Open Source · macOS 13 oder neuer · Apple Silicon und Intel",
    "Try it": "Ausprobieren",
    "Click a window.": "Klick auf ein Fenster.",
-   "It clears at once. The one you left fades away.": "Es wird sofort klar. Das vorige blendet sanft ab.",
    "Projects": "Projekte",
    "Photos": "Fotos",
    "Invoices": "Rechnungen",
@@ -153,7 +152,8 @@ window.SC_I18N = {
    "Does it start at login?": "Startet es bei der Anmeldung?",
    "Add it in System Settings under Login Items and it starts with your Mac.": "Füge es in den Systemeinstellungen unter Anmeldeobjekte hinzu, dann startet es mit dem Mac.",
    "FogOff by Kacper Górec. Open source under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License 2.0</a>.": "FogOff von Kacper Górec. Open Source unter der <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache-Lizenz 2.0</a>.",
-   "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff: inaktive Fenster unter macOS abdunkeln und weichzeichnen"
+   "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff: inaktive Fenster unter macOS abdunkeln und weichzeichnen",
+   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Es wird sofort klar. Das vorige blendet sanft ab. Klick auf den Schreibtisch, um alles zu sehen."
   }
  },
  "es": {
@@ -177,7 +177,6 @@ window.SC_I18N = {
    "Free and open source · macOS 13 or later · Apple Silicon and Intel": "Gratis y de código abierto · macOS 13 o posterior · Apple Silicon e Intel",
    "Try it": "Pruébalo",
    "Click a window.": "Haz clic en una ventana.",
-   "It clears at once. The one you left fades away.": "Se aclara al instante. La anterior se desvanece.",
    "Projects": "Proyectos",
    "Photos": "Fotos",
    "Invoices": "Facturas",
@@ -231,7 +230,8 @@ window.SC_I18N = {
    "Does it start at login?": "¿Se abre al iniciar sesión?",
    "Add it in System Settings under Login Items and it starts with your Mac.": "Añádelo en Ajustes del Sistema, en Ítems de inicio, y arrancará con tu Mac.",
    "FogOff by Kacper Górec. Open source under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License 2.0</a>.": "FogOff, de Kacper Górec. Código abierto con <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">licencia Apache 2.0</a>.",
-   "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff: atenúa y desenfoca las ventanas inactivas en macOS"
+   "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff: atenúa y desenfoca las ventanas inactivas en macOS",
+   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Se aclara al instante. La anterior se desvanece. Haz clic en el escritorio para verlo todo."
   }
  },
  "fr": {
@@ -255,7 +255,6 @@ window.SC_I18N = {
    "Free and open source · macOS 13 or later · Apple Silicon and Intel": "Gratuite et open source · macOS 13 ou plus récent · Apple Silicon et Intel",
    "Try it": "Essayez",
    "Click a window.": "Cliquez sur une fenêtre.",
-   "It clears at once. The one you left fades away.": "Elle devient nette aussitôt. La précédente s’estompe.",
    "Projects": "Projets",
    "Photos": "Photos",
    "Invoices": "Factures",
@@ -309,7 +308,8 @@ window.SC_I18N = {
    "Does it start at login?": "Se lance-t-il à l’ouverture de session ?",
    "Add it in System Settings under Login Items and it starts with your Mac.": "Ajoutez-le dans les Réglages Système, Ouverture, et il démarrera avec votre Mac.",
    "FogOff by Kacper Górec. Open source under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License 2.0</a>.": "FogOff par Kacper Górec. Open source sous <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">licence Apache 2.0</a>.",
-   "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff : assombrir et flouter les fenêtres inactives sur macOS"
+   "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff : assombrir et flouter les fenêtres inactives sur macOS",
+   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Elle devient nette aussitôt. La précédente s’estompe. Cliquez sur le bureau pour tout voir."
   }
  }
 };

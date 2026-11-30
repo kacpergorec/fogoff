@@ -17,7 +17,10 @@ document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', as
 
 const root = document.documentElement;
 const windows = document.querySelectorAll(".win");
+const demo = document.querySelector(".demo");
+document.querySelector(".wall").addEventListener("click", () => demo.classList.add("clear"));
 windows.forEach((win) => win.addEventListener("click", () => {
+  demo.classList.remove("clear");
   windows.forEach((other) => other.classList.toggle("on", other === win));
 }));
 
