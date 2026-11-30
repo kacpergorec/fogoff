@@ -53,16 +53,30 @@
     <h2>Click a window.</h2>
     <p class="sub">It clears at once. The one you left fades away. This is an illustration in your browser, not a screenshot.</p>
     <div class="desk">
+      <div class="wall" aria-hidden="true">
+        <span class="icon i1"><i></i>Projects</span>
+        <span class="icon i2"><i></i>Photos</span>
+        <span class="icon i3"><i></i>Invoices</span>
+        <span class="dock"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
       <div class="mbar"><span>FogOff</span><span>9:41</span></div>
       <button type="button" class="win w1" aria-label="Notes window"><span class="bar"><i></i><i></i><i></i><b>Notes</b></span><span class="body"><em></em><em></em><em></em><em></em></span></button>
       <button type="button" class="win w2" aria-label="Browser window"><span class="bar"><i></i><i></i><i></i><b>Browser</b></span><span class="body art"></span></button>
       <button type="button" class="win w3 on" aria-label="Editor window"><span class="bar"><i></i><i></i><i></i><b>Editor</b></span><span class="body code"><em></em><em></em><em></em><em></em><em></em></span></button>
     </div>
     <div class="controls">
-      <label>Dim <input type="range" id="dim" min="0" max="60" value="30"></label>
-      <label>Blur <input type="range" id="blur" min="0" max="12" value="3"></label>
-      <label>Grayscale <input type="range" id="gray" min="0" max="100" value="0"></label>
-      <label>Animation <select id="fade"><option value="0">Off</option><option value="50">0.05 s</option><option value="100">0.1 s</option><option value="300" selected>0.3 s</option><option value="1000">1 s</option></select></label>
+      <label class="row" for="dim"><span>Dim</span><input type="range" id="dim" min="0" max="60" value="30"><output for="dim"></output></label>
+      <label class="row" for="blur"><span>Blur</span><input type="range" id="blur" min="0" max="12" value="4"><output for="blur"></output></label>
+      <label class="row" for="gray"><span>Grayscale</span><input type="range" id="gray" min="0" max="100" value="0"><output for="gray"></output></label>
+      <div class="row" role="radiogroup" aria-label="Animation"><span>Animation</span>
+        <div class="segments">
+          <label><input type="radio" name="fade" value="0"><span>Off</span></label>
+          <label><input type="radio" name="fade" value="50"><span>0.05 s</span></label>
+          <label><input type="radio" name="fade" value="100"><span>0.1 s</span></label>
+          <label><input type="radio" name="fade" value="300" checked><span>0.3 s</span></label>
+          <label><input type="radio" name="fade" value="1000"><span>1 s</span></label>
+        </div>
+      </div>
     </div>
   </div>
 </section>
