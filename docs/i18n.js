@@ -43,7 +43,6 @@ window.SC_I18N = {
    "One clear window for the whole Mac, or one per monitor. Switch any monitor off.": "Jedno wyraźne okno na całym Macu albo po jednym na monitor. Każdy monitor można wyłączyć.",
    "Smooth, never slow": "Płynnie, bez opóźnień",
    "The window you switch to is clear at once. Only the one you leave fades.": "Okno, na które przechodzisz, jest wyraźne od razu. Przygasa tylko to, które zostawiasz.",
-   "Light": "Lekka",
    "No screen capture and no polling. macOS does the drawing.": "Bez przechwytywania ekranu i odpytywania. Rysuje macOS.",
    "Private": "Prywatna",
    "No network, no telemetry, no account, no screen recording permission.": "Bez sieci, telemetrii, konta i uprawnienia do nagrywania ekranu.",
@@ -75,7 +74,12 @@ window.SC_I18N = {
    "Add it in System Settings under Login Items and it starts with your Mac.": "Dodaj go w Ustawieniach systemowych w „Rzeczy otwierane przy logowaniu”, a wystartuje z Makiem.",
    "FogOff by Kacper Górec. Open source under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License 2.0</a>.": "FogOff, autor: Kacper Górec. Open source na licencji <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache 2.0</a>.",
    "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff: przyciemnia i rozmywa nieaktywne okna na macOS",
-   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Od razu robi się wyraźne. Poprzednie płynnie przygasa. Kliknij pulpit, żeby zobaczyć wszystko."
+   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Od razu robi się wyraźne. Poprzednie płynnie przygasa. Kliknij pulpit, żeby zobaczyć wszystko.",
+   "Subtle": "Delikatny",
+   "Light": "Lekki",
+   "Medium": "Średni",
+   "Strong": "Mocny",
+   "Lightweight": "Lekka"
   }
  },
  "de": {
@@ -121,7 +125,6 @@ window.SC_I18N = {
    "One clear window for the whole Mac, or one per monitor. Switch any monitor off.": "Ein klares Fenster für den ganzen Mac oder eines pro Monitor. Jeder Monitor lässt sich abschalten.",
    "Smooth, never slow": "Sanft, nie träge",
    "The window you switch to is clear at once. Only the one you leave fades.": "Das neue Fenster ist sofort klar. Nur das verlassene blendet ab.",
-   "Light": "Leicht",
    "No screen capture and no polling. macOS does the drawing.": "Keine Bildschirmaufnahme, kein Polling. macOS zeichnet.",
    "Private": "Privat",
    "No network, no telemetry, no account, no screen recording permission.": "Kein Netzwerk, keine Telemetrie, kein Konto, keine Bildschirmaufnahme-Freigabe.",
@@ -153,7 +156,12 @@ window.SC_I18N = {
    "Add it in System Settings under Login Items and it starts with your Mac.": "Füge es in den Systemeinstellungen unter Anmeldeobjekte hinzu, dann startet es mit dem Mac.",
    "FogOff by Kacper Górec. Open source under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License 2.0</a>.": "FogOff von Kacper Górec. Open Source unter der <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache-Lizenz 2.0</a>.",
    "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff: inaktive Fenster unter macOS abdunkeln und weichzeichnen",
-   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Es wird sofort klar. Das vorige blendet sanft ab. Klick auf den Schreibtisch, um alles zu sehen."
+   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Es wird sofort klar. Das vorige blendet sanft ab. Klick auf den Schreibtisch, um alles zu sehen.",
+   "Subtle": "Dezent",
+   "Light": "Leicht",
+   "Medium": "Mittel",
+   "Strong": "Stark",
+   "Lightweight": "Leicht"
   }
  },
  "es": {
@@ -199,7 +207,6 @@ window.SC_I18N = {
    "One clear window for the whole Mac, or one per monitor. Switch any monitor off.": "Una ventana nítida para todo el Mac o una por monitor. Puedes desactivar cualquier monitor.",
    "Smooth, never slow": "Suave, nunca lenta",
    "The window you switch to is clear at once. Only the one you leave fades.": "La ventana a la que cambias se ve nítida al instante. Solo se desvanece la que dejas.",
-   "Light": "Ligera",
    "No screen capture and no polling. macOS does the drawing.": "Sin capturar la pantalla ni consultas constantes. Dibuja macOS.",
    "Private": "Privada",
    "No network, no telemetry, no account, no screen recording permission.": "Sin red, sin telemetría, sin cuenta, sin permiso de grabación de pantalla.",
@@ -231,7 +238,12 @@ window.SC_I18N = {
    "Add it in System Settings under Login Items and it starts with your Mac.": "Añádelo en Ajustes del Sistema, en Ítems de inicio, y arrancará con tu Mac.",
    "FogOff by Kacper Górec. Open source under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License 2.0</a>.": "FogOff, de Kacper Górec. Código abierto con <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">licencia Apache 2.0</a>.",
    "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff: atenúa y desenfoca las ventanas inactivas en macOS",
-   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Se aclara al instante. La anterior se desvanece. Haz clic en el escritorio para verlo todo."
+   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Se aclara al instante. La anterior se desvanece. Haz clic en el escritorio para verlo todo.",
+   "Subtle": "Sutil",
+   "Light": "Ligero",
+   "Medium": "Medio",
+   "Strong": "Fuerte",
+   "Lightweight": "Ligera"
   }
  },
  "fr": {
@@ -277,7 +289,6 @@ window.SC_I18N = {
    "One clear window for the whole Mac, or one per monitor. Switch any monitor off.": "Une fenêtre nette pour tout le Mac, ou une par écran. Chaque écran peut être désactivé.",
    "Smooth, never slow": "Fluide, jamais lente",
    "The window you switch to is clear at once. Only the one you leave fades.": "La fenêtre choisie est nette aussitôt. Seule celle que vous quittez s’estompe.",
-   "Light": "Légère",
    "No screen capture and no polling. macOS does the drawing.": "Sans capture d’écran ni interrogation en boucle. macOS dessine.",
    "Private": "Privée",
    "No network, no telemetry, no account, no screen recording permission.": "Ni réseau, ni télémétrie, ni compte, ni autorisation d’enregistrement d’écran.",
@@ -309,7 +320,12 @@ window.SC_I18N = {
    "Add it in System Settings under Login Items and it starts with your Mac.": "Ajoutez-le dans les Réglages Système, Ouverture, et il démarrera avec votre Mac.",
    "FogOff by Kacper Górec. Open source under the <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">Apache License 2.0</a>.": "FogOff par Kacper Górec. Open source sous <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">licence Apache 2.0</a>.",
    "FogOff: dim and blur inactive windows on macOS, free and open source": "FogOff : assombrir et flouter les fenêtres inactives sur macOS",
-   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Elle devient nette aussitôt. La précédente s’estompe. Cliquez sur le bureau pour tout voir."
+   "It clears at once. The one you left fades away. Click the desktop to see everything.": "Elle devient nette aussitôt. La précédente s’estompe. Cliquez sur le bureau pour tout voir.",
+   "Subtle": "Subtil",
+   "Light": "Léger",
+   "Medium": "Moyen",
+   "Strong": "Fort",
+   "Lightweight": "Légère"
   }
  }
 };

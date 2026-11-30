@@ -24,28 +24,16 @@ windows.forEach((win) => win.addEventListener("click", () => {
   windows.forEach((other) => other.classList.toggle("on", other === win));
 }));
 
-const sliders = {
-  dim: (v) => ["--dim", v / 100, v + "%"],
-  blur: (v) => ["--blur", v + "px", v + " px"],
-  gray: (v) => ["--gray", v / 100, v + "%"],
+// The same steps as in the app. Its blur radius is for a full screen, so the small demo scales it down.
+const settings = {
+  dim: ["--dim", (v) => v / 100],
+  blur: ["--blur", (v) => v * 0.7 + "px"],
+  gray: ["--gray", (v) => v / 100],
+  fade: ["--fade", (v) => v / 1000 + "s"],
 };
-Object.entries(sliders).forEach(([id, read]) => {
-  const input = document.getElementById(id);
-  const output = document.querySelector(`output[for="${id}"]`);
-  const apply = () => {
-    const [name, value, label] = read(Number(input.value));
-    root.style.setProperty(name, value);
-    input.style.setProperty("--p", (100 * (input.value - input.min)) / (input.max - input.min) + "%");
-    output.textContent = label;
-  };
-  input.addEventListener("input", apply);
+Object.entries(settings).forEach(([name, [property, toCss]]) => {
+  const radios = document.querySelectorAll(`input[name="${name}"]`);
+  const apply = () => root.style.setProperty(property, toCss(Number(document.querySelector(`input[name="${name}"]:checked`).value)));
+  radios.forEach((radio) => radio.addEventListener("change", apply));
   apply();
 });
-
-const fades = document.querySelectorAll('input[name="fade"]');
-const applyFade = () => {
-  const checked = document.querySelector('input[name="fade"]:checked');
-  root.style.setProperty("--fade", checked.value / 1000 + "s");
-};
-fades.forEach((radio) => radio.addEventListener("change", applyFade));
-applyFade();

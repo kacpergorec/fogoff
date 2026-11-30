@@ -222,30 +222,19 @@ footer a { color: var(--muted); } footer a:hover { color: var(--ink); }
 .wbody.code em:nth-child(2n) { background: #ffc83d; margin-left: 18px; }
 
 /* ---- controls, in the manner of a macOS settings card ---- */
-.controls { max-width: 580px; margin: 28px auto 0; padding: 4px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--hair); text-align: left; font-size: 15px; }
-.row { display: grid; grid-template-columns: 120px 1fr 52px; align-items: center; gap: 16px; min-height: 54px; }
+.controls { max-width: 640px; margin: 28px auto 0; padding: 4px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--hair); text-align: left; font-size: 15px; }
+.row { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 16px; min-height: 54px; }
 .row + .row { border-top: 1px solid var(--hair); }
-output { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
-input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer; --p: 50%; }
-input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--p), var(--track) var(--p)); }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: #fff; border: .5px solid rgba(0,0,0,.12); box-shadow: 0 1px 5px rgba(0,0,0,.3); }
-input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track); }
-input[type="range"]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
-input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: .5px solid rgba(0,0,0,.12); box-shadow: 0 1px 5px rgba(0,0,0,.3); }
-.segments { grid-column: 2 / -1; display: flex; padding: 2px; border-radius: 9px; background: var(--track); }
+.segments { display: flex; min-width: 0; padding: 2px; border-radius: 9px; background: var(--track); }
 .segments label { flex: 1; position: relative; text-align: center; cursor: pointer; }
 .segments input { position: absolute; opacity: 0; pointer-events: none; }
 .segments span { display: block; padding: 4px 2px; border-radius: 7px; font-size: 13px; white-space: nowrap; }
 .segments input:checked + span { background: var(--thumb); box-shadow: 0 1px 4px rgba(0,0,0,.18); font-weight: 600; }
 .segments input:focus-visible + span { outline: 2px solid var(--link); }
-/* Labels get their own line before the longest translation would run into a slider. */
+/* Labels get their own line so the options have the full width. */
 @media (max-width: 600px) {
   .controls { padding: 4px 16px; }
-  .row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 0; }
-  .row > span { grid-column: 1; }
-  .row > output { grid-column: 2; grid-row: 1; }
-  .row > input[type="range"], .row > .segments { grid-column: 1 / -1; }
-  .row > .segments { margin-top: 6px; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 12px 0; }
   .segments span { padding: 7px 2px; }
   /* Smaller, staggered windows leave bare desktop to tap. */
   .demo { aspect-ratio: 3 / 4; }

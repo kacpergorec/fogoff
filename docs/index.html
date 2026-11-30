@@ -77,9 +77,34 @@
       <button type="button" class="win w3 on" aria-label="Editor"><span class="tbar"><i></i><i></i><i></i><b>Editor</b></span><span class="wbody code"><em></em><em></em><em></em><em></em><em></em></span></button>
     </div>
     <div class="controls">
-      <label class="row" for="dim"><span>Dim</span><input type="range" id="dim" min="0" max="60" value="30"><output for="dim"></output></label>
-      <label class="row" for="blur"><span>Blur</span><input type="range" id="blur" min="0" max="12" value="4"><output for="blur"></output></label>
-      <label class="row" for="gray"><span>Grayscale</span><input type="range" id="gray" min="0" max="100" value="0"><output for="gray"></output></label>
+      <div class="row" role="radiogroup" aria-label="Dim"><span>Dim</span>
+        <div class="segments">
+          <label><input type="radio" name="dim" value="0"><span>Off</span></label>
+          <label><input type="radio" name="dim" value="10"><span>10%</span></label>
+          <label><input type="radio" name="dim" value="20"><span>20%</span></label>
+          <label><input type="radio" name="dim" value="30" checked><span>30%</span></label>
+          <label><input type="radio" name="dim" value="45"><span>45%</span></label>
+          <label><input type="radio" name="dim" value="60"><span>60%</span></label>
+        </div>
+      </div>
+      <div class="row" role="radiogroup" aria-label="Blur"><span>Blur</span>
+        <div class="segments">
+          <label><input type="radio" name="blur" value="0"><span>Off</span></label>
+          <label><input type="radio" name="blur" value="3"><span>Subtle</span></label>
+          <label><input type="radio" name="blur" value="6" checked><span>Light</span></label>
+          <label><input type="radio" name="blur" value="10"><span>Medium</span></label>
+          <label><input type="radio" name="blur" value="16"><span>Strong</span></label>
+        </div>
+      </div>
+      <div class="row" role="radiogroup" aria-label="Grayscale"><span>Grayscale</span>
+        <div class="segments">
+          <label><input type="radio" name="gray" value="0" checked><span>Off</span></label>
+          <label><input type="radio" name="gray" value="25"><span>25%</span></label>
+          <label><input type="radio" name="gray" value="50"><span>50%</span></label>
+          <label><input type="radio" name="gray" value="75"><span>75%</span></label>
+          <label><input type="radio" name="gray" value="100"><span>100%</span></label>
+        </div>
+      </div>
       <div class="row" role="radiogroup" aria-label="Animation"><span>Animation</span>
         <div class="segments">
           <label><input type="radio" name="fade" value="0"><span>Off</span></label>
@@ -101,7 +126,7 @@
       <div class="reveal"><h3>Dim, blur, grayscale</h3><p>Mix them as you like. Each has its own strength.</p></div>
       <div class="reveal" style="--i:1"><h3>One focus or many</h3><p>One clear window for the whole Mac, or one per monitor. Switch any monitor off.</p></div>
       <div class="reveal" style="--i:2"><h3>Smooth, never slow</h3><p>The window you switch to is clear at once. Only the one you leave fades.</p></div>
-      <div class="reveal"><h3>Light</h3><p>No screen capture and no polling. macOS does the drawing.</p></div>
+      <div class="reveal"><h3>Lightweight</h3><p>No screen capture and no polling. macOS does the drawing.</p></div>
       <div class="reveal" style="--i:1"><h3>Private</h3><p>No network, no telemetry, no account, no screen recording permission.</p></div>
       <div class="reveal" style="--i:2"><h3>Your language</h3><p>English, Polish, German, Spanish and French.</p></div>
     </div>
