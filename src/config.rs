@@ -3,8 +3,13 @@
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
+use crate::i18n::Lang;
+
 pub const DIM_LEVELS: [u8; 5] = [10, 20, 30, 45, 60];
 pub const BLUR_LEVELS: [u8; 4] = [3, 6, 10, 16];
+pub const GRAY_LEVELS: [u8; 4] = [25, 50, 75, 100];
+/// Czas pojawiania się przyciemnienia i blura w ms; 0 = od razu.
+pub const FADE_LEVELS: [u16; 5] = [0, 50, 100, 300, 1000];
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Config {
@@ -13,12 +18,19 @@ pub struct Config {
     pub dim: u8,
     pub blur_on: bool,
     pub blur: u8,
+    pub gray_on: bool,
+    pub gray: u8,
+    /// Jedno jasne okno na całym Macu zamiast po jednym na monitor.
+    pub single: bool,
+    pub fade_ms: u16,
+    /// `None` = język z systemu.
+    pub lang: Option<Lang>,
     pub disabled: BTreeSet<String>,
 }
 
 impl Default for Config {
     fn default() -> Self {
-        Self { enabled: true, dim_on: true, dim: 30, blur_on: false, blur: 6, disabled: BTreeSet::new() }
+        Self { enabled: true, dim_on: true, dim: 30, blur_on: false, blur: 6, gray_on: false, gray: 50, single: false, fade_ms: 100, lang: None, disabled: BTreeSet::new() }
     }
 }
 
@@ -52,6 +64,19 @@ impl Config {
                         config.blur = level.min(40);
                     }
                 }
+                ["gray", on, level] => {
+                    if let Ok(level) = level.parse::<u8>() {
+                        config.gray_on = *on != "0";
+                        config.gray = level.min(100);
+                    }
+                }
+                ["lang", code] => config.lang = Lang::from_code(code),
+                ["single", value] => config.single = *value != "0",
+                ["fade", ms] => {
+                    if let Ok(ms) = ms.parse::<u16>() {
+                        config.fade_ms = ms.min(2000);
+                    }
+                }
                 ["off", id] => {
                     config.disabled.insert((*id).to_owned());
                 }
@@ -70,6 +95,11 @@ impl Config {
             u8::from(self.blur_on),
             self.blur
         );
+        text += &format!("gray {} {}\n", u8::from(self.gray_on), self.gray);
+        text += &format!("single {}\nfade {}\n", u8::from(self.single), self.fade_ms);
+        if let Some(lang) = self.lang {
+            text += &format!("lang {}\n", lang.code());
+        }
         for id in &self.disabled {
             text += &format!("off {id}\n");
         }
@@ -116,7 +146,7 @@ mod tests {
 
     #[test]
     fn settings_survive_round_trip() {
-        let mut config = Config { enabled: false, blur_on: true, dim: 45, ..Config::default() };
+        let mut config = Config { enabled: false, blur_on: true, dim: 45, single: true, fade_ms: 300, gray_on: true, gray: 75, lang: Some(Lang::De), ..Config::default() };
         config.toggle_screen("1-2-3");
         assert_eq!(Config::parse(&config.serialize()), config);
     }

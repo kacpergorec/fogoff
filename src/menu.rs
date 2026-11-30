@@ -1,7 +1,8 @@
 //! Ikona w pasku menu i jej menu.
 
-use fogoff::config::{BLUR_LEVELS, DIM_LEVELS};
+use fogoff::config::{BLUR_LEVELS, DIM_LEVELS, FADE_LEVELS, GRAY_LEVELS};
 use fogoff::focus;
+use fogoff::i18n::{fade_label, tr, Key, LANGS};
 use objc2::rc::Retained;
 use objc2::runtime::{ProtocolObject, Sel};
 use objc2::{sel, AnyThread, MainThreadMarker, MainThreadOnly};
@@ -60,45 +61,81 @@ fn submenu(menu: &NSMenu, mtm: MainThreadMarker, title: &str, child: &NSMenu, ch
     menu.addItem(&parent);
 }
 
+/// Podmenu: przełącznik „Włączony”, linia i poziomy.
+fn levels(
+    controller: &Controller,
+    parent: &NSMenu,
+    title: &str,
+    on: bool,
+    toggle: Sel,
+    set: Sel,
+    entries: impl Iterator<Item = (usize, String, bool)>,
+    lang: fogoff::i18n::Lang,
+) {
+    let mtm = controller.mtm();
+    let child = NSMenu::new(mtm);
+    add(&child, controller, tr(lang, Key::Enabled), toggle, on, 0);
+    child.addItem(&NSMenuItem::separatorItem(mtm));
+    for (tag, label, checked) in entries {
+        add(&child, controller, &label, set, on && checked, tag);
+    }
+    submenu(parent, mtm, title, &child, on);
+}
+
 pub fn fill(controller: &Controller, menu: &NSMenu, state: &State) {
     let mtm = controller.mtm();
+    let (config, lang) = (&state.config, state.lang());
+    let t = |key| tr(lang, key);
     menu.removeAllItems();
     if !focus::trusted() {
-        add(menu, controller, "Nadaj uprawnienie Dostępność…", sel!(requestAccess:), false, 0);
+        add(menu, controller, t(Key::GrantAccess), sel!(requestAccess:), false, 0);
         menu.addItem(&NSMenuItem::separatorItem(mtm));
     }
-    add(menu, controller, "Włączony", sel!(toggleEnabled:), state.config.enabled, 0);
+    add(menu, controller, t(Key::Enabled), sel!(toggleEnabled:), config.enabled, 0);
     menu.addItem(&NSMenuItem::separatorItem(mtm));
 
-    let config = &state.config;
-    let dim = NSMenu::new(mtm);
-    add(&dim, controller, "Włączone", sel!(toggleDim:), config.dim_on, 0);
-    dim.addItem(&NSMenuItem::separatorItem(mtm));
-    for level in DIM_LEVELS {
-        let checked = config.dim_on && config.dim == level;
-        add(&dim, controller, &format!("{level}%"), sel!(setDim:), checked, usize::from(level));
-    }
-    submenu(menu, mtm, "Przyciemnienie", &dim, config.dim_on);
+    let dim = DIM_LEVELS.into_iter().map(|v| (usize::from(v), format!("{v}%"), config.dim == v));
+    levels(controller, menu, t(Key::Dim), config.dim_on, sel!(toggleDim:), sel!(setDim:), dim, lang);
 
     if state.blur.is_some() {
-        let blur = NSMenu::new(mtm);
-        add(&blur, controller, "Włączony", sel!(toggleBlur:), config.blur_on, 0);
-        blur.addItem(&NSMenuItem::separatorItem(mtm));
-        for (level, label) in BLUR_LEVELS.into_iter().zip(["Delikatny", "Lekki", "Średni", "Mocny"]) {
-            let checked = config.blur_on && config.blur == level;
-            add(&blur, controller, label, sel!(setBlur:), checked, usize::from(level));
-        }
-        submenu(menu, mtm, "Blur", &blur, config.blur_on);
+        let names = [Key::BlurSubtle, Key::BlurLight, Key::BlurMedium, Key::BlurStrong];
+        let blur = BLUR_LEVELS.into_iter().zip(names).map(|(v, key)| (usize::from(v), t(key).to_owned(), config.blur == v));
+        levels(controller, menu, t(Key::Blur), config.blur_on, sel!(toggleBlur:), sel!(setBlur:), blur, lang);
     } else {
-        menu.addItem(&item(mtm, "Blur niedostępny w tym macOS", None, false));
+        menu.addItem(&item(mtm, t(Key::BlurUnavailable), None, false));
     }
 
+    if state.caps().gray {
+        let gray = GRAY_LEVELS.into_iter().map(|v| (usize::from(v), format!("{v}%"), config.gray == v));
+        levels(controller, menu, t(Key::Grayscale), config.gray_on, sel!(toggleGray:), sel!(setGray:), gray, lang);
+    } else {
+        menu.addItem(&item(mtm, t(Key::GrayUnavailable), None, false));
+    }
+
+    let fade = NSMenu::new(mtm);
+    for ms in FADE_LEVELS {
+        add(&fade, controller, &fade_label(lang, ms), sel!(setFade:), config.fade_ms == ms, usize::from(ms));
+    }
+    submenu(menu, mtm, t(Key::Animation), &fade, config.fade_ms > 0);
+
+    let focus_menu = NSMenu::new(mtm);
+    add(&focus_menu, controller, t(Key::FocusEach), sel!(setMode:), !config.single, 0);
+    add(&focus_menu, controller, t(Key::FocusOne), sel!(setMode:), config.single, 1);
+    submenu(menu, mtm, t(Key::Focus), &focus_menu, false);
+
     menu.addItem(&NSMenuItem::separatorItem(mtm));
+    menu.addItem(&item(mtm, t(Key::Monitors), None, false));
     for (index, display) in state.displays.iter().enumerate() {
-        add(menu, controller, &display.name, sel!(toggleScreen:), config.screen_on(&display.key), index);
+        add(menu, controller, &format!("  {}", display.name), sel!(toggleScreen:), config.screen_on(&display.key), index);
     }
 
     menu.addItem(&NSMenuItem::separatorItem(mtm));
-    let quit = item(mtm, "Zakończ FogOff", Some(sel!(terminate:)), false);
-    menu.addItem(&quit);
+    let languages = NSMenu::new(mtm);
+    add(&languages, controller, t(Key::Automatic), sel!(setLang:), config.lang.is_none(), 0);
+    languages.addItem(&NSMenuItem::separatorItem(mtm));
+    for (index, option) in LANGS.into_iter().enumerate() {
+        add(&languages, controller, option.native_name(), sel!(setLang:), config.lang == Some(option), index + 1);
+    }
+    submenu(menu, mtm, t(Key::Language), &languages, false);
+    menu.addItem(&item(mtm, t(Key::Quit), Some(sel!(terminate:)), false));
 }

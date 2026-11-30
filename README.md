@@ -2,7 +2,7 @@
 
 <h1 align="center">FogOff</h1>
 
-<p align="center"><b>Keep the front window clear on macOS.</b><br>Everything behind it is gently dimmed and, if you like, blurred. Each monitor keeps its own front window.</p>
+<p align="center"><b>Keep the front window clear on macOS.</b><br>Everything behind it is gently dimmed and, if you like, blurred. Keep one front window per monitor, or one for the whole Mac.</p>
 
 <p align="center">
 <a href="LICENSE"><img src="https://img.shields.io/github/license/kacpergorec/fogoff?style=flat-square" alt="License"></a>
@@ -20,10 +20,13 @@
 | --- | --- |
 | **Dim** | Five levels, from 10% to 60%. |
 | **Blur** | Four strengths, off by default. |
+| **Grayscale** | 25 to 100%, off by default. Uses private Core Animation layers. |
 | **Per monitor** | Switch FogOff on or off for each display. |
+| **Focus** | One focus spot for the whole Mac, or one per monitor. |
+| **Fade** | Dim and blur ease in (off to 1 s); the window you switch to is clear at once. |
 | **Click-through** | The overlay never takes your clicks or focus. |
 
-The menu is currently in Polish.
+The menu speaks English, Polish, German, Spanish and French: it follows your Mac's language, or pick one in the menu.
 
 ## Build and run
 
@@ -42,7 +45,7 @@ The app is signed ad hoc, so after every rebuild remove the old entry there and 
 
 ## Limitations
 
-- Blur uses a private macOS API (`CGSSetWindowBackgroundBlurRadius`) and may stop working after a system update. Dimming keeps working.
+- Blur (`CGSSetWindowBackgroundBlurRadius`) and grayscale (`CABackdropLayer`) use private macOS APIs and may stop working after a system update. Dimming keeps working.
 - No start at login yet.
 
 ## License

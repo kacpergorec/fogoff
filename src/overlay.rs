@@ -3,15 +3,17 @@
 use objc2::rc::Retained;
 use objc2::{MainThreadMarker, MainThreadOnly};
 use objc2_app_kit::{
-    NSBackingStoreType, NSColor, NSWindow, NSWindowCollectionBehavior, NSWindowOrderingMode,
-    NSWindowStyleMask,
+    NSBackingStoreType, NSColor, NSWindow, NSWindowCollectionBehavior, NSWindowOrderingMode, NSWindowStyleMask,
 };
 use objc2_foundation::NSRect;
 
+use crate::backdrop::Backdrop;
+use crate::logic::Look;
 use crate::sys::Blur;
 
 pub struct Overlay {
     window: Retained<NSWindow>,
+    gray: Option<Backdrop>,
 }
 
 impl Overlay {
@@ -34,21 +36,26 @@ impl Overlay {
                 | NSWindowCollectionBehavior::Stationary
                 | NSWindowCollectionBehavior::IgnoresCycle,
         );
-        Self { window }
+        let gray = window.contentView().and_then(|view| Backdrop::attach(&view, mtm));
+        Self { window, gray }
     }
 
     pub fn set_frame(&self, frame: NSRect) {
         self.window.setFrame_display(frame, true);
     }
 
-    /// `dim` w zakresie 0..1, `radius` = 0 wyłącza blur.
-    pub fn style(&self, dim: f64, radius: u32, blur: Option<Blur>) {
+    /// `level` 0..1 to postęp animacji: z nim rosną przyciemnienie, blur i szarość.
+    pub fn style(&self, look: Look, level: f64, blur: Option<Blur>) {
+        let radius = (f64::from(look.radius) * level).round() as u32;
         // Blur działa tylko tam, gdzie okno nie jest całkiem przezroczyste.
-        let alpha = if radius > 0 { dim.max(0.01) } else { dim };
+        let alpha = if radius > 0 { (look.dim * level).max(0.01) } else { look.dim * level };
         let color = NSColor::blackColor().colorWithAlphaComponent(alpha);
         self.window.setBackgroundColor(Some(&color));
         if let Some(blur) = blur {
             blur.set(self.window.windowNumber(), radius);
+        }
+        if let Some(gray) = &self.gray {
+            gray.set(look.gray * level);
         }
     }
 

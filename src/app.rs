@@ -3,10 +3,11 @@
 use std::cell::{OnceCell, RefCell};
 use std::ffi::c_void;
 
+use fogoff::backdrop::Backdrop;
 use fogoff::config::Config;
+use fogoff::i18n::Lang;
 use fogoff::focus::{self, AppWatcher};
-use fogoff::logic::{self, Rect};
-use fogoff::overlay::Overlay;
+use fogoff::logic::{self, Caps, Rect};
 use fogoff::sys::{self, Blur};
 use objc2::rc::Retained;
 use objc2::runtime::{AnyObject, ProtocolObject, Sel};
@@ -15,22 +16,35 @@ use objc2_app_kit::{
     NSApplication, NSApplicationActivationPolicy, NSMenu, NSMenuDelegate, NSMenuItem, NSScreen, NSStatusItem,
     NSWorkspace,
 };
-use objc2_foundation::{NSNotificationCenter, NSNumber, NSObject, NSObjectProtocol, NSString};
+use objc2_foundation::{NSLocale, NSNotificationCenter, NSNumber, NSObject, NSObjectProtocol, NSString};
 
 use crate::menu;
+use fogoff::transition::Transition;
 
 pub struct Display {
     pub key: String,
     pub name: String,
     frame: Rect,
-    overlay: Overlay,
+    transition: Transition,
 }
 
 pub struct State {
     pub config: Config,
     pub displays: Vec<Display>,
     pub blur: Option<Blur>,
+    system_lang: Lang,
     watcher: Option<AppWatcher>,
+    animating: bool,
+}
+
+impl State {
+    pub fn lang(&self) -> Lang {
+        self.config.lang.unwrap_or(self.system_lang)
+    }
+
+    pub fn caps(&self) -> Caps {
+        Caps { blur: self.blur.is_some(), gray: Backdrop::available() }
+    }
 }
 
 pub struct Ivars {
@@ -65,6 +79,23 @@ define_class!(
         fn screens_changed(&self, _notification: Option<&AnyObject>) {
             self.rebuild_displays();
             self.refresh();
+        }
+
+        #[unsafe(method(frame))]
+        fn frame(&self) {
+            let Ok(mut state) = self.ivars().state.try_borrow_mut() else {
+                self.next_frame();
+                return;
+            };
+            let state = &mut *state;
+            let mut running = false;
+            for display in &mut state.displays {
+                running |= display.transition.step(state.config.fade_ms, state.blur);
+            }
+            state.animating = running;
+            if running {
+                self.next_frame();
+            }
         }
 
         #[unsafe(method(settle))]
@@ -106,6 +137,40 @@ define_class!(
             });
         }
 
+        #[unsafe(method(setFade:))]
+        fn set_fade(&self, item: &NSMenuItem) {
+            let ms = item.tag() as u16;
+            self.edit(|state| state.config.fade_ms = ms);
+        }
+
+        #[unsafe(method(toggleGray:))]
+        fn toggle_gray(&self, _item: &NSMenuItem) {
+            self.edit(|state| state.config.gray_on = !state.config.gray_on);
+        }
+
+        #[unsafe(method(setGray:))]
+        fn set_gray(&self, item: &NSMenuItem) {
+            let level = item.tag() as u8;
+            self.edit(|state| {
+                state.config.gray = level;
+                state.config.gray_on = true;
+            });
+        }
+
+        // Tag: numer języka + 1, 0 = automatycznie.
+        #[unsafe(method(setLang:))]
+        fn set_lang(&self, item: &NSMenuItem) {
+            let lang = usize::try_from(item.tag()).ok().and_then(|n| n.checked_sub(1)).and_then(|n| fogoff::i18n::LANGS.get(n).copied());
+            self.edit(|state| state.config.lang = lang);
+        }
+
+        // Tag: 1 = jedno miejsce skupienia na całym Macu, 0 = po jednym na monitor.
+        #[unsafe(method(setMode:))]
+        fn set_mode(&self, item: &NSMenuItem) {
+            let single = item.tag() == 1;
+            self.edit(|state| state.config.single = single);
+        }
+
         #[unsafe(method(toggleScreen:))]
         fn toggle_screen(&self, item: &NSMenuItem) {
             let index = item.tag() as usize;
@@ -131,7 +196,7 @@ unsafe extern "C" fn on_accessibility_event(_: *const c_void, _: *const c_void, 
 
 impl Controller {
     fn new(mtm: MainThreadMarker) -> Retained<Self> {
-        let state = State { config: Config::load(), displays: Vec::new(), blur: Blur::load(), watcher: None };
+        let state = State { config: Config::load(), displays: Vec::new(), blur: Blur::load(), system_lang: system_lang(), watcher: None, animating: false };
         let this = Self::alloc(mtm).set_ivars(Ivars { state: RefCell::new(state), status: OnceCell::new() });
         unsafe { msg_send![super(this), init] }
     }
@@ -171,18 +236,16 @@ impl Controller {
                     .and_then(|value| value.downcast::<NSNumber>().ok())
                     .map_or(0, |number| number.unsignedIntValue());
                 let rect = Rect { x: frame.origin.x, y: frame.origin.y, width: frame.size.width, height: frame.size.height };
-                let overlay = Overlay::new(mtm, frame);
-                overlay.set_frame(frame);
                 Display {
                     key: sys::display_key(id),
                     name: screen.localizedName().to_string(),
                     frame: logic::flip(rect, primary_height),
-                    overlay,
+                    transition: Transition::new(mtm, frame, logic::flip(rect, primary_height), primary_height),
                 }
             })
             .collect();
         let mut state = self.ivars().state.borrow_mut();
-        state.displays.iter().for_each(|d| d.overlay.hide());
+        state.displays.iter_mut().for_each(|d| d.transition.hide());
         state.displays = displays;
     }
 
@@ -216,22 +279,40 @@ impl Controller {
         } else {
             Vec::new()
         };
-        for display in &state.displays {
-            let top = logic::top_window(&windows, display.frame);
+        let state = &mut *state;
+        let caps = state.caps();
+        for display in &mut state.displays {
+            // Jedno miejsce skupienia: wszystkie monitory idą za oknem z samej góry.
+            let top = if state.config.single {
+                windows.first().copied()
+            } else {
+                logic::top_window(&windows, display.frame)
+            };
             let look = logic::appearance(
                 &state.config,
                 &display.key,
                 top.map(|(_, rect)| rect),
                 display.frame,
-                state.blur.is_some(),
+                caps,
             );
             match (look, top) {
-                (Some((dim, radius)), Some((number, _))) => {
-                    display.overlay.order_below(number);
-                    display.overlay.style(dim, radius, state.blur);
+                (Some(look), Some((number, _))) => {
+                    display.transition.show(number, look, state.config.fade_ms, state.blur, &windows);
                 }
-                _ => display.overlay.hide(),
+                _ => display.transition.hide(),
             }
+        }
+        // Klatki liczymy tylko w trakcie animacji.
+        if !state.animating && state.config.fade_ms > 0 {
+            state.animating = true;
+            self.next_frame();
+        }
+    }
+
+    fn next_frame(&self) {
+        let none: Option<&AnyObject> = None;
+        unsafe {
+            let _: () = msg_send![self, performSelector: sel!(frame), withObject: none, afterDelay: 1.0_f64 / 60.0];
         }
     }
 
@@ -255,6 +336,12 @@ impl Controller {
     fn listen(&self, center: &NSNotificationCenter, name: &str, selector: Sel) {
         unsafe { center.addObserver_selector_name_object(self, selector, Some(&NSString::from_str(name)), None) };
     }
+}
+
+fn system_lang() -> Lang {
+    NSLocale::preferredLanguages()
+        .firstObject()
+        .map_or(Lang::En, |tag| Lang::from_system_tag(&tag.to_string()))
 }
 
 pub fn run() {
