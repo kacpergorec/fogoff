@@ -18,22 +18,41 @@ document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', as
 const root = document.documentElement;
 const windows = document.querySelectorAll(".win");
 const demo = document.querySelector(".demo");
-document.querySelector(".wall").addEventListener("click", () => demo.classList.add("clear"));
+document.querySelector(".wall").addEventListener("click", () => {
+  demo.classList.add("clear", "saw-desktop");
+});
 windows.forEach((win) => win.addEventListener("click", () => {
   demo.classList.remove("clear");
+  demo.classList.add("saw-window");
   windows.forEach((other) => other.classList.toggle("on", other === win));
 }));
 
 // The same steps as in the app. Its blur radius is for a full screen, so the small demo scales it down.
-const settings = {
+const cssFor = {
   dim: ["--dim", (v) => v / 100],
   blur: ["--blur", (v) => v * 0.7 + "px"],
   gray: ["--gray", (v) => v / 100],
-  fade: ["--fade", (v) => v / 1000 + "s"],
 };
-Object.entries(settings).forEach(([name, [property, toCss]]) => {
-  const radios = document.querySelectorAll(`input[name="${name}"]`);
-  const apply = () => root.style.setProperty(property, toCss(Number(document.querySelector(`input[name="${name}"]:checked`).value)));
-  radios.forEach((radio) => radio.addEventListener("change", apply));
-  apply();
+// After DOMContentLoaded, so the step names are already translated.
+document.addEventListener("DOMContentLoaded", () => {
+  Object.entries(cssFor).forEach(([id, [property, toCss]]) => {
+    const input = document.getElementById(id);
+    const values = input.dataset.values.split(",").map(Number);
+    const names = input.parentElement.querySelectorAll(".steps span");
+    const output = input.parentElement.querySelector("output");
+    const apply = () => {
+      const step = Number(input.value);
+      root.style.setProperty(property, toCss(values[step]));
+      input.style.setProperty("--p", (100 * step) / (values.length - 1) + "%");
+      output.textContent = names[step].textContent;
+      input.setAttribute("aria-valuetext", names[step].textContent);
+    };
+    input.addEventListener("input", apply);
+    apply();
+  });
 });
+
+const fades = document.querySelectorAll('input[name="fade"]');
+const applyFade = () => root.style.setProperty("--fade", document.querySelector('input[name="fade"]:checked').value / 1000 + "s");
+fades.forEach((radio) => radio.addEventListener("change", applyFade));
+applyFade();

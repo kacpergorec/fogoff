@@ -79,7 +79,9 @@ window.SC_I18N = {
    "Light": "Lekki",
    "Medium": "Średni",
    "Strong": "Mocny",
-   "Lightweight": "Lekka"
+   "Lightweight": "Lekka",
+   "Click this window": "Kliknij to okno",
+   "Now click the desktop": "Teraz kliknij pulpit"
   }
  },
  "de": {
@@ -161,7 +163,9 @@ window.SC_I18N = {
    "Light": "Leicht",
    "Medium": "Mittel",
    "Strong": "Stark",
-   "Lightweight": "Leicht"
+   "Lightweight": "Leicht",
+   "Click this window": "Klick auf dieses Fenster",
+   "Now click the desktop": "Jetzt auf den Schreibtisch klicken"
   }
  },
  "es": {
@@ -243,7 +247,9 @@ window.SC_I18N = {
    "Light": "Ligero",
    "Medium": "Medio",
    "Strong": "Fuerte",
-   "Lightweight": "Ligera"
+   "Lightweight": "Ligera",
+   "Click this window": "Haz clic en esta ventana",
+   "Now click the desktop": "Ahora haz clic en el escritorio"
   }
  },
  "fr": {
@@ -325,7 +331,9 @@ window.SC_I18N = {
    "Light": "Léger",
    "Medium": "Moyen",
    "Strong": "Fort",
-   "Lightweight": "Légère"
+   "Lightweight": "Légère",
+   "Click this window": "Cliquez sur cette fenêtre",
+   "Now click the desktop": "Cliquez maintenant sur le bureau"
   }
  }
 };

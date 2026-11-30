@@ -71,40 +71,17 @@
         <span class="icon i3"><i></i><span>Invoices</span></span>
         <span class="dock"><i></i><i></i><i></i><i></i><i></i></span>
       </div>
+      <span class="hint hint-win"><span>Click this window</span></span>
+      <span class="hint hint-desk"><span>Now click the desktop</span></span>
       <div class="mbar"><b>FogOff</b><span>9:41</span></div>
       <button type="button" class="win w1" aria-label="Notes"><span class="tbar"><i></i><i></i><i></i><b>Notes</b></span><span class="wbody"><em></em><em></em><em></em><em></em></span></button>
       <button type="button" class="win w2" aria-label="Browser"><span class="tbar"><i></i><i></i><i></i><b>Browser</b></span><span class="wbody art"></span></button>
       <button type="button" class="win w3 on" aria-label="Editor"><span class="tbar"><i></i><i></i><i></i><b>Editor</b></span><span class="wbody code"><em></em><em></em><em></em><em></em><em></em></span></button>
     </div>
     <div class="controls">
-      <div class="row" role="radiogroup" aria-label="Dim"><span>Dim</span>
-        <div class="segments">
-          <label><input type="radio" name="dim" value="0"><span>Off</span></label>
-          <label><input type="radio" name="dim" value="10"><span>10%</span></label>
-          <label><input type="radio" name="dim" value="20"><span>20%</span></label>
-          <label><input type="radio" name="dim" value="30" checked><span>30%</span></label>
-          <label><input type="radio" name="dim" value="45"><span>45%</span></label>
-          <label><input type="radio" name="dim" value="60"><span>60%</span></label>
-        </div>
-      </div>
-      <div class="row" role="radiogroup" aria-label="Blur"><span>Blur</span>
-        <div class="segments">
-          <label><input type="radio" name="blur" value="0"><span>Off</span></label>
-          <label><input type="radio" name="blur" value="3"><span>Subtle</span></label>
-          <label><input type="radio" name="blur" value="6" checked><span>Light</span></label>
-          <label><input type="radio" name="blur" value="10"><span>Medium</span></label>
-          <label><input type="radio" name="blur" value="16"><span>Strong</span></label>
-        </div>
-      </div>
-      <div class="row" role="radiogroup" aria-label="Grayscale"><span>Grayscale</span>
-        <div class="segments">
-          <label><input type="radio" name="gray" value="0" checked><span>Off</span></label>
-          <label><input type="radio" name="gray" value="25"><span>25%</span></label>
-          <label><input type="radio" name="gray" value="50"><span>50%</span></label>
-          <label><input type="radio" name="gray" value="75"><span>75%</span></label>
-          <label><input type="radio" name="gray" value="100"><span>100%</span></label>
-        </div>
-      </div>
+      <label class="row" for="dim"><span>Dim</span><input type="range" id="dim" min="0" max="5" step="1" value="3" data-values="0,10,20,30,45,60"><output for="dim"></output><span class="steps" hidden><span>Off</span><span>10%</span><span>20%</span><span>30%</span><span>45%</span><span>60%</span></span></label>
+      <label class="row" for="blur"><span>Blur</span><input type="range" id="blur" min="0" max="4" step="1" value="2" data-values="0,3,6,10,16"><output for="blur"></output><span class="steps" hidden><span>Off</span><span>Subtle</span><span>Light</span><span>Medium</span><span>Strong</span></span></label>
+      <label class="row" for="gray"><span>Grayscale</span><input type="range" id="gray" min="0" max="4" step="1" value="0" data-values="0,25,50,75,100"><output for="gray"></output><span class="steps" hidden><span>Off</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></span></label>
       <div class="row" role="radiogroup" aria-label="Animation"><span>Animation</span>
         <div class="segments">
           <label><input type="radio" name="fade" value="0"><span>Off</span></label>
