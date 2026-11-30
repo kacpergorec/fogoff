@@ -1,11 +1,21 @@
+// Scroll reveal and the copy button as on the SideCal site, then the live demo.
+const reveal = [...document.querySelectorAll('.reveal')];
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  reveal.forEach((el) => io.observe(el));
+} else {
+  reveal.forEach((el) => el.classList.add('in'));
+}
+
+const UI = window.SC_UI || {};
+document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = UI.copied || 'Copied'; } catch { b.textContent = UI.manual || 'Press Cmd+C'; }
+  setTimeout(() => (b.textContent = UI.copy || 'Copy'), 1600);
+}));
+
 const root = document.documentElement;
-
-document.querySelector(".theme-toggle").addEventListener("click", () => {
-  const theme = root.dataset.theme === "dark" ? "light" : "dark";
-  root.dataset.theme = theme;
-  try { localStorage.setItem("theme", theme); } catch (e) {}
-});
-
 const windows = document.querySelectorAll(".win");
 windows.forEach((win) => win.addEventListener("click", () => {
   windows.forEach((other) => other.classList.toggle("on", other === win));
