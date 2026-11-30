@@ -14,11 +14,10 @@ window.SC_I18N = {
    "Features": "Funkcje",
    "Language": "Język",
    "Download": "Pobierz",
-   "Only the window you work in stays clear.": "Wyraźne zostaje tylko okno, w którym pracujesz.",
    "FogOff is a free menu bar app for macOS. It dims, blurs or grays out everything behind your front window, on every monitor.": "FogOff to darmowa appka w pasku menu macOS. Przyciemnia, rozmywa lub wyszarza wszystko za aktywnym oknem, na każdym monitorze.",
    "Download for Mac": "Pobierz na Maca",
    "Other ways to install": "Inne sposoby instalacji",
-   "Free and open source · macOS 13 or later · Apple Silicon and Intel": "Darmowa i otwarta · macOS 13 lub nowszy · Apple Silicon i Intel",
+   "Free and open source · macOS 13 or later · Apple Silicon and Intel": "Darmowa i open source · macOS 13 lub nowszy · Apple Silicon i Intel",
    "Try it": "Wypróbuj",
    "Click a window.": "Kliknij okno.",
    "Projects": "Projekty",
@@ -63,7 +62,7 @@ window.SC_I18N = {
    "Questions": "Pytania",
    "Frequently asked questions": "Częste pytania",
    "Is FogOff free?": "Czy FogOff jest darmowy?",
-   "Yes. It is free and open source under the Apache License 2.0.": "Tak. Jest darmowy i otwarty, na licencji Apache 2.0.",
+   "Yes. It is free and open source under the Apache License 2.0.": "Tak. Jest darmowy i open source, na licencji Apache 2.0.",
    "Why does it need Accessibility?": "Po co mu Dostępność?",
    "To be told when you switch, move or close windows. It does not read their content.": "Żeby wiedzieć, kiedy przełączasz, przesuwasz lub zamykasz okna. Nie czyta ich treści.",
    "Is FogOff actively developed?": "Czy FogOff jest rozwijany?",
@@ -81,7 +80,9 @@ window.SC_I18N = {
    "Strong": "Mocny",
    "Lightweight": "Lekka",
    "Click this window": "Kliknij to okno",
-   "Now click the desktop": "Teraz kliknij pulpit"
+   "Now click the desktop": "Teraz kliknij pulpit",
+   "Scroll": "Przewiń",
+   "Your ADHD won't get through this fog.": "Twoje ADHD nie przebije się przez tę mgłę."
   }
  },
  "de": {
@@ -98,7 +99,6 @@ window.SC_I18N = {
    "Features": "Funktionen",
    "Language": "Sprache",
    "Download": "Laden",
-   "Only the window you work in stays clear.": "Klar bleibt nur das Fenster, in dem du arbeitest.",
    "FogOff is a free menu bar app for macOS. It dims, blurs or grays out everything behind your front window, on every monitor.": "FogOff ist eine kostenlose Menüleisten-App für macOS. Sie dunkelt alles hinter dem vorderen Fenster ab, zeichnet es weich oder macht es grau, auf jedem Monitor.",
    "Download for Mac": "Für Mac laden",
    "Other ways to install": "Weitere Installationswege",
@@ -165,7 +165,9 @@ window.SC_I18N = {
    "Strong": "Stark",
    "Lightweight": "Leicht",
    "Click this window": "Klick auf dieses Fenster",
-   "Now click the desktop": "Jetzt auf den Schreibtisch klicken"
+   "Now click the desktop": "Jetzt auf den Schreibtisch klicken",
+   "Scroll": "Scrollen",
+   "Your ADHD won't get through this fog.": "Durch diesen Nebel kommt dein ADHS nicht."
   }
  },
  "es": {
@@ -182,7 +184,6 @@ window.SC_I18N = {
    "Features": "Funciones",
    "Language": "Idioma",
    "Download": "Descargar",
-   "Only the window you work in stays clear.": "Solo queda nítida la ventana en la que trabajas.",
    "FogOff is a free menu bar app for macOS. It dims, blurs or grays out everything behind your front window, on every monitor.": "FogOff es una app gratuita para la barra de menús de macOS. Atenúa, desenfoca o pone en gris todo lo que hay detrás de la ventana activa, en cada monitor.",
    "Download for Mac": "Descargar para Mac",
    "Other ways to install": "Otras formas de instalar",
@@ -249,7 +250,9 @@ window.SC_I18N = {
    "Strong": "Fuerte",
    "Lightweight": "Ligera",
    "Click this window": "Haz clic en esta ventana",
-   "Now click the desktop": "Ahora haz clic en el escritorio"
+   "Now click the desktop": "Ahora haz clic en el escritorio",
+   "Scroll": "Desliza",
+   "Your ADHD won't get through this fog.": "Tu TDAH no atravesará esta niebla."
   }
  },
  "fr": {
@@ -266,7 +269,6 @@ window.SC_I18N = {
    "Features": "Fonctions",
    "Language": "Langue",
    "Download": "Télécharger",
-   "Only the window you work in stays clear.": "Seule la fenêtre où vous travaillez reste nette.",
    "FogOff is a free menu bar app for macOS. It dims, blurs or grays out everything behind your front window, on every monitor.": "FogOff est une app gratuite pour la barre des menus de macOS. Elle assombrit, floute ou grise tout ce qui se trouve derrière la fenêtre active, sur chaque écran.",
    "Download for Mac": "Télécharger pour Mac",
    "Other ways to install": "Autres façons d’installer",
@@ -333,7 +335,9 @@ window.SC_I18N = {
    "Strong": "Fort",
    "Lightweight": "Légère",
    "Click this window": "Cliquez sur cette fenêtre",
-   "Now click the desktop": "Cliquez maintenant sur le bureau"
+   "Now click the desktop": "Cliquez maintenant sur le bureau",
+   "Scroll": "Faites défiler",
+   "Your ADHD won't get through this fog.": "Votre TDAH ne percera pas ce brouillard."
   }
  }
 };

@@ -46,38 +46,47 @@
 </header>
 
 <main>
-<section class="hero">
-  <div class="wrap">
-    <img class="app reveal" src="icon.png" alt="FogOff app icon" width="104" height="104">
-    <h1 class="reveal" style="--i:1">Only the window you work in stays clear.</h1>
-    <p class="lead reveal" style="--i:2">FogOff is a free menu bar app for macOS. It dims, blurs or grays out everything behind your front window, on every monitor.</p>
-    <div class="cta reveal" style="--i:3">
-      <a class="btn" href="https://github.com/kacpergorec/fogoff/releases/latest">Download for Mac</a>
-      <a class="more" href="#start">Other ways to install</a>
+<!-- The hero and the demo are one scene: the fogged desktop behind the headline turns into the mockup on scroll. -->
+<section class="morph" aria-label="FogOff demo">
+  <span id="demo" class="anchor"></span>
+  <div class="stage">
+    <div class="front">
+      <div class="front-bar" aria-hidden="true"><i></i><i></i><i></i><span>FogOff</span></div>
+      <div class="front-body">
+        <img class="app" src="icon.png" alt="FogOff app icon" width="76" height="76">
+        <h1>Your ADHD won't get through this fog.</h1>
+        <p class="lead">FogOff is a free menu bar app for macOS. It dims, blurs or grays out everything behind your front window, on every monitor.</p>
+        <div class="cta">
+          <a class="btn" href="https://github.com/kacpergorec/fogoff/releases/latest">Download for Mac</a>
+          <a class="more" href="#start">Other ways to install</a>
+        </div>
+        <p class="meta">Free and open source · macOS 13 or later · Apple Silicon and Intel</p>
+      </div>
     </div>
-    <p class="meta reveal" style="--i:4">Free and open source · macOS 13 or later · Apple Silicon and Intel</p>
-  </div>
-</section>
-
-<section class="band alt" id="demo">
-  <div class="wrap">
-    <p class="eyebrow reveal">Try it</p>
-    <h2 class="reveal" style="--i:1">Click a window.</h2>
-    <p class="sub reveal" style="--i:2">It clears at once. The one you left fades away. Click the desktop to see everything.</p>
-    <div class="demo">
+    <a class="scroll-cue" href="#demo"><span>Scroll</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+    <div class="caption">
+      <h2>Click a window.</h2>
+      <p class="sub">It clears at once. The one you left fades away. Click the desktop to see everything.</p>
+    </div>
+    <div class="demo intro">
       <div class="wall" aria-hidden="true">
         <span class="icon i1"><i></i><span>Projects</span></span>
         <span class="icon i2"><i></i><span>Photos</span></span>
         <span class="icon i3"><i></i><span>Invoices</span></span>
         <span class="dock"><i></i><i></i><i></i><i></i><i></i></span>
       </div>
-      <span class="hint hint-win"><span>Click this window</span></span>
-      <span class="hint hint-desk"><span>Now click the desktop</span></span>
+      <span class="hint hint-win"><svg class="up" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 56C5 32 18 15 45 9"/><path d="M34 3l12 6-8 11"/></svg><span>Click this window</span><svg class="down" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 4C5 28 18 45 45 51"/><path d="M38 40l8 11-12 6"/></svg></span>
+      <span class="hint hint-desk"><span>Now click the desktop</span><svg class="down" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 4C5 28 18 45 45 51"/><path d="M38 40l8 11-12 6"/></svg></span>
       <div class="mbar"><b>FogOff</b><span>9:41</span></div>
       <button type="button" class="win w1" aria-label="Notes"><span class="tbar"><i></i><i></i><i></i><b>Notes</b></span><span class="wbody"><em></em><em></em><em></em><em></em></span></button>
       <button type="button" class="win w2" aria-label="Browser"><span class="tbar"><i></i><i></i><i></i><b>Browser</b></span><span class="wbody art"></span></button>
       <button type="button" class="win w3 on" aria-label="Editor"><span class="tbar"><i></i><i></i><i></i><b>Editor</b></span><span class="wbody code"><em></em><em></em><em></em><em></em><em></em></span></button>
     </div>
+  </div>
+</section>
+
+<section class="band alt tune">
+  <div class="wrap">
     <div class="controls">
       <label class="row" for="dim"><span>Dim</span><input type="range" id="dim" min="0" max="5" step="1" value="3" data-values="0,10,20,30,45,60"><output for="dim"></output><span class="steps" hidden><span>Off</span><span>10%</span><span>20%</span><span>30%</span><span>45%</span><span>60%</span></span></label>
       <label class="row" for="blur"><span>Blur</span><input type="range" id="blur" min="0" max="4" step="1" value="2" data-values="0,3,6,10,16"><output for="blur"></output><span class="steps" hidden><span>Off</span><span>Subtle</span><span>Light</span><span>Medium</span><span>Strong</span></span></label>
